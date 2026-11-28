@@ -37,8 +37,8 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal        = "ghostty -e fish"
-local fileManager     = "ghostty -e yazi"
+local terminal        = "foot -e fish"
+local fileManager     = "foot -e yazi"
 local menu            = "~/.config/rofi/launchers/type-1/launcher.sh"
 local btmenu          =
 [[bzmenu -l custom --launcher-command "rofi -dmenu -theme $HOME/.config/rofi/launchers/type-1/style-1.rasi"]]
