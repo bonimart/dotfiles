@@ -57,3 +57,10 @@ command = "texlab"
 executable = "latexmk"
 args = ["-pdfxe", "-interaction=nonstopmode", "-synctex=1", "%f"]
 onSave = true
+
+[language-server.kotlin-lsp]
+command = "kotlin-lsp"
+args = ["--stdio"]
+[[language]]
+name = "kotlin"
+language-servers = ["kotlin-lsp"]
