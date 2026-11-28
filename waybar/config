@@ -46,7 +46,7 @@
     "cpu": {
         "format": "{usage}% ",
         "tooltip": false,
-        "on-click": "ghostty --title=htop -e htop"
+        "on-click": "foot --title=htop -e htop"
     },
     "memory": {
         "format": "{}% "
@@ -77,7 +77,7 @@
         "format-muted": "<span color='#f9e2af'>󰖁</span>  {format_source} ",
         "format-source": "󰍬",
         "format-source-muted": "<span color='#f9e2af'>󰍭</span>",
-        "on-click": "hyprpwcenter"
+        "on-click": "foot --title=wiremix -e wiremix"
     },
     "group/hardware": {
         "orientation": "horizontal",
