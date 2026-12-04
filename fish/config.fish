@@ -1,6 +1,6 @@
 if status is-interactive
     # Commands to run in interactive sessions can go here
-    set -gx EDITOR nvim 
+    set -gx EDITOR helix
     set -gx XDG_CONFIG_HOME ~/.config
     set -gx PAGER less
     starship init fish | source
@@ -16,11 +16,6 @@ if status is-login
             exec fish --login
         "
     end
-    
-    # put your other configs below
-    
-    #
-    
     set -e __sourced_profile
 end
 # git aliases
