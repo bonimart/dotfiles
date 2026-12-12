@@ -3,6 +3,8 @@ return {
     name = "catppuccin",
     lazy = false,
     priority = 1000,
-    transparent_background = true,
-    auto_integrations = true,
+    opts = {
+        transparent_background = true,
+        auto_integrations = true,
+    },
 }

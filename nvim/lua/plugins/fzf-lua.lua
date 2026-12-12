@@ -1,6 +1,6 @@
 return {
   "ibhagwan/fzf-lua",
-  dependencies = { "nvim-tree/nvim-web-devicons" },
+  dependencies = { "echasnovski/mini.icons" },
   keys = {
     { "<C-p>", "<cmd>FzfLua git_files<cr>" },
     { "<leader>pf", "<cmd>FzfLua files<cr>" },

@@ -30,7 +30,7 @@ return {
                 if not ok then return end
 
                 -- Folds
-                vim.opt_local.foldmethod = 'indent'
+                vim.opt_local.foldmethod = 'expr'
                 vim.opt_local.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 
                 -- Indentation

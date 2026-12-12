@@ -1,7 +1,7 @@
 return {
     init_options = {
         settings = {
-            -- Let conform handle formatting; ruff still provides diagnostics/code actions.
+            -- Prefer ruff.toml/pyproject.toml over editor settings.
             configurationPreference = "filesystemFirst",
         },
     },

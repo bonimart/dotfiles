@@ -1,11 +1,8 @@
 require("boni")
 
--- https://askubuntu.com/questions/1486871/how-can-i-copy-and-paste-outside-of-neovim
-vim.api.nvim_set_option("clipboard", "unnamed")
-
 -- lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     "git",
     "clone",
@@ -18,6 +15,8 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup("plugins")
--- lazy.nvim
+
+-- after lazy: its setup resets runtimepath
+vim.cmd.packadd("nvim.undotree")
 
 vim.cmd.colorscheme "catppuccin"

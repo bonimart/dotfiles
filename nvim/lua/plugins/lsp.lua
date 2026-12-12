@@ -1,23 +1,13 @@
 return {
     {
-        'mason-org/mason.nvim',
-        opts = {}
-    },
-    {
         "stevearc/conform.nvim",
         opts = {
             formatters_by_ft = {
                 python = {
-                    -- To fix auto-fixable lint errors.
                     "ruff_fix",
-                    -- To run the Ruff formatter.
                     "ruff_format",
-                    -- To organize the imports.
                     "ruff_organize_imports",
                 },
-                go = { "goimports", "gofmt" },
-                haskell = { "fourmolu" },
-                elm = { "elm-format" },
             },
             format_on_save = {
                 -- These options will be passed to conform.format()
@@ -27,50 +17,24 @@ return {
         }
     },
     {
-        'hrsh7th/nvim-cmp',
-        opts = function()
-            local cmp = require('cmp')
-            local cmp_select = { behavior = cmp.SelectBehavior.Select }
-            return {
-                sources = {
-                    { name = 'nvim_lsp' },
-                },
-                snippet = {
-                    expand = function(args)
-                        vim.snippet.expand(args.body)
-                    end,
-                },
-                mapping = cmp.mapping.preset.insert({
-                    ['<C-p>']     = cmp.mapping.select_prev_item(cmp_select),
-                    ['<C-n>']     = cmp.mapping.select_next_item(cmp_select),
-                    ['<CR>']      = cmp.mapping.confirm({ select = true }),
-                    ['<C-Space>'] = cmp.mapping.complete(),
-                }),
-            }
-        end,
-        dependencies = {
-            'hrsh7th/cmp-nvim-lsp'
-        },
-    },
-    {
         'neovim/nvim-lspconfig',
         config = function()
-            local servers = { "ruff", "ty", "gopls", "csharp_ls", "elmls", "clangd", "protols", "zls", "tinymist"}
-
-            vim.lsp.config("*", {
-                capabilities = require("cmp_nvim_lsp").default_capabilities(),
-            })
-
             vim.diagnostic.config({
                 virtual_text = true,
+                severity_sort = true,
             })
 
-            for _, server in ipairs(servers) do
-                vim.lsp.enable(server)
-            end
+            vim.lsp.enable({ "ruff", "ty", "clangd","zls" })
 
             vim.api.nvim_create_autocmd('LspAttach', {
                 callback = function(ev)
+                    local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
+                    if client:supports_method("textDocument/completion") then
+                        vim.lsp.completion.enable(true, client.id, ev.buf, {
+                            autotrigger = true,
+                            convert = function(item) return { menu = "" } end,
+                        })
+                    end
                     local map_opts = { buffer = ev.buf, remap = false }
                     vim.keymap.set("n", "gd", vim.lsp.buf.definition, map_opts)
                     vim.keymap.set("n", "<leader>vd", vim.diagnostic.open_float, map_opts)
