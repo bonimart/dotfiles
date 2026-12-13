@@ -1,0 +1,7 @@
+vim.pack.add({ "https://github.com/ibhagwan/fzf-lua" })
+local fzf = require("fzf-lua")
+fzf.setup({ "telescope" })
+fzf.register_ui_select()
+vim.keymap.set("n", "<C-p>", fzf.git_files)
+vim.keymap.set("n", "<leader>pf", fzf.files)
+vim.keymap.set("n", { "<leader>ps", "<C-g>" }, fzf.live_grep)
