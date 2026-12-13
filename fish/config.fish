@@ -1,6 +1,6 @@
 if status is-interactive
     # Commands to run in interactive sessions can go here
-    set -gx EDITOR helix
+    set -gx EDITOR nvim
     set -gx XDG_CONFIG_HOME ~/.config
     set -gx PAGER less
     starship init fish | source
