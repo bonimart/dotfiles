@@ -7,28 +7,28 @@ local colors = require('mocha')
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
-  output   = "desc:LG Display 0x05F6",
-  mode     = "1920x1080",
-  position = "0x0",
-  scale    = "1",
+    output   = "desc:LG Display 0x05F6",
+    mode     = "1920x1080",
+    position = "0x0",
+    scale    = "1",
 })
 hl.monitor({
-  output   = "desc:Microstep MSI MP273QV PB6H123501021",
-  mode     = "2560x1440@75",
-  position = "-1600x-1440",
-  scale    = "1",
+    output   = "desc:Microstep MSI MP273QV PB6H123501021",
+    mode     = "2560x1440@75",
+    position = "-1600x-1440",
+    scale    = "1",
 })
 hl.monitor({
-  output   = "desc:AOC Q27V5N VOKP2HA000269",
-  mode     = "2560x1440@75",
-  position = "960x-1440",
-  scale    = "1",
+    output   = "desc:AOC Q27V5N VOKP2HA000269",
+    mode     = "2560x1440@75",
+    position = "960x-1440",
+    scale    = "1",
 })
 hl.monitor({
-  output   = "",
-  mode     = "preferred",
-  position = "auto",
-  scale    = "1",
+    output   = "",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "1",
 })
 
 
@@ -55,15 +55,15 @@ local screenshot      = "grim - | wl-copy"
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("nm-applet")
-  hl.exec_cmd("blueman-applet")
-  hl.exec_cmd("waybar &")
-  hl.exec_cmd("hyprpaper")
-  hl.exec_cmd("hypridle")
-  hl.exec_cmd("/usr/lib/kdeconnectd")
-  hl.exec_cmd("kdeconnect-indicator")
-  hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-  hl.exec_cmd("hyprsunset")
+    hl.exec_cmd("nm-applet")
+    hl.exec_cmd("blueman-applet")
+    hl.exec_cmd("waybar &")
+    hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("hypridle")
+    hl.exec_cmd("/usr/lib/kdeconnectd")
+    hl.exec_cmd("kdeconnect-indicator")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    hl.exec_cmd("hyprsunset")
 end)
 
 
@@ -82,52 +82,52 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
-  general = {
-    gaps_in          = 5,
-    gaps_out         = 10,
+    general = {
+        gaps_in          = 5,
+        gaps_out         = 10,
 
-    border_size      = 2,
+        border_size      = 2,
 
-    col              = {
-      active_border   = colors.lavender,
-      inactive_border = colors.base,
+        col              = {
+            active_border   = colors.lavender,
+            inactive_border = colors.base,
+        },
+
+        -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
+        resize_on_border = false,
+
+        -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
+        allow_tearing    = false,
+
+        layout           = "dwindle",
     },
 
-    -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-    resize_on_border = false,
+    decoration = {
+        rounding         = 5,
+        rounding_power   = 2,
 
-    -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
-    allow_tearing    = false,
+        -- Change transparency of focused and unfocused windows
+        active_opacity   = 1.0,
+        inactive_opacity = 1.0,
 
-    layout           = "dwindle",
-  },
+        shadow           = {
+            enabled      = true,
+            range        = 4,
+            render_power = 3,
+            color        = colors.base,
+        },
 
-  decoration = {
-    rounding         = 5,
-    rounding_power   = 2,
-
-    -- Change transparency of focused and unfocused windows
-    active_opacity   = 1.0,
-    inactive_opacity = 1.0,
-
-    shadow           = {
-      enabled      = true,
-      range        = 4,
-      render_power = 3,
-      color        = colors.base,
+        blur             = {
+            enabled  = true,
+            size     = 3,
+            passes   = 1,
+            vibrancy = 0.1696,
+        },
     },
 
-    blur             = {
-      enabled  = true,
-      size     = 3,
-      passes   = 1,
-      vibrancy = 0.1696,
+    animations = {
+        enabled = false,
     },
-  },
-
-  animations = {
-    enabled = false,
-  },
 })
 
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
@@ -160,23 +160,23 @@ hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" 
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
-  dwindle = {
-    preserve_split = true,     -- You probably want this
-  },
+    dwindle = {
+        preserve_split = true, -- You probably want this
+    },
 })
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Master-Layout/ for more
 hl.config({
-  master = {
-    new_status = "master",
-  },
+    master = {
+        new_status = "master",
+    },
 })
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/ for more
 hl.config({
-  scrolling = {
-    fullscreen_on_one_column = true,
-  },
+    scrolling = {
+        fullscreen_on_one_column = true,
+    },
 })
 
 ----------------
@@ -184,10 +184,10 @@ hl.config({
 ----------------
 
 hl.config({
-  misc = {
-    force_default_wallpaper = 0,        -- Set to 0 or 1 to disable the anime mascot wallpapers
-    disable_hyprland_logo   = true,     -- If true disables the random hyprland logo / anime girl background. :(
-  },
+    misc = {
+        force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
+        disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
+    },
 })
 
 
@@ -196,28 +196,28 @@ hl.config({
 ---------------
 
 hl.config({
-  input = {
-    kb_layout    = "cz, cz_colemak",
-    kb_variant   = "coder",
-    kb_model     = "",
-    kb_options   = "caps:escape,grp:win_space_toggle",
-    kb_rules     = "",
+    input = {
+        kb_layout    = "cz, cz_colemak",
+        kb_variant   = "coder",
+        kb_model     = "",
+        kb_options   = "caps:escape,grp:win_space_toggle",
+        kb_rules     = "",
 
-    follow_mouse = 1,
+        follow_mouse = 1,
 
-    sensitivity  = 0,    -- -1.0 - 1.0, 0 means no modification.
+        sensitivity  = 0, -- -1.0 - 1.0, 0 means no modification.
 
-    touchpad     = {
-      natural_scroll = false,
+        touchpad     = {
+            natural_scroll = false,
+        },
     },
-  },
 })
 
 -- Example per-device config
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
-  name        = "epic-mouse-v1",
-  sensitivity = 0,
+    name        = "epic-mouse-v1",
+    sensitivity = 0,
 })
 
 
@@ -232,7 +232,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M",
-  hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+    hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
@@ -260,9 +260,9 @@ hl.bind(mainMod .. " + SHIFT + j", hl.dsp.window.move({ into_group = "d" }))
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
-  local key = i % 10   -- 10 maps to key 0
-  hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-  hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    local key = i % 10 -- 10 maps to key 0
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Example special workspace (scratchpad)
@@ -279,18 +279,18 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Move workspaces to monitor
 hl.bind(mainMod .. " + SHIFT + period", hl.dsp.workspace.move({ monitor = "+1" })) -- >
-hl.bind(mainMod .. " + SHIFT + comma", hl.dsp.workspace.move({ monitor = "-1" })) -- <
+hl.bind(mainMod .. " + SHIFT + comma", hl.dsp.workspace.move({ monitor = "-1" }))  -- <
 
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
-  { locked = true, repeating = true })
+    { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-  { locked = true, repeating = true })
+    { locked = true, repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-  { locked = true, repeating = true })
+    { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-  { locked = true, repeating = true })
+    { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
@@ -311,34 +311,34 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Example window rules that are useful
 
 hl.window_rule({
-  -- Ignore maximize requests from all apps. You'll probably like this.
-  name           = "suppress-maximize-events",
-  match          = { class = ".*" },
+    -- Ignore maximize requests from all apps. You'll probably like this.
+    name           = "suppress-maximize-events",
+    match          = { class = ".*" },
 
-  suppress_event = "maximize",
+    suppress_event = "maximize",
 })
 -- suppressMaximizeRule:set_enabled(false)
 
 hl.window_rule({
-  -- Fix some dragging issues with XWayland
-  name     = "fix-xwayland-drags",
-  match    = {
-    class      = "^$",
-    title      = "^$",
-    xwayland   = true,
-    float      = true,
-    fullscreen = false,
-    pin        = false,
-  },
+    -- Fix some dragging issues with XWayland
+    name     = "fix-xwayland-drags",
+    match    = {
+        class      = "^$",
+        title      = "^$",
+        xwayland   = true,
+        float      = true,
+        fullscreen = false,
+        pin        = false,
+    },
 
-  no_focus = true,
+    no_focus = true,
 })
 
 -- Hyprland-run windowrule
 hl.window_rule({
-  name  = "move-hyprland-run",
-  match = { class = "hyprland-run" },
+    name  = "move-hyprland-run",
+    match = { class = "hyprland-run" },
 
-  move  = "20 monitor_h-120",
-  float = true,
+    move  = "20 monitor_h-120",
+    float = true,
 })
