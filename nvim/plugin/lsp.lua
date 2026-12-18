@@ -13,7 +13,7 @@ require("lazydev").setup({
 })
 
 vim.diagnostic.config({ virtual_text = true, severity_sort = true })
-vim.lsp.enable({ "ruff", "ty", "clangd", "zls", "lua_ls" })
+vim.lsp.enable({ "ruff", "ty", "clangd", "zls", "lua_ls", "kotlin_lsp" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
