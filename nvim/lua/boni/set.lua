@@ -13,7 +13,7 @@ vim.o.wrap = false
 vim.o.swapfile = false
 vim.o.undofile = true
 
-vim.o.foldlevelstart = 1
+vim.o.foldlevelstart = 10
 
 vim.o.scrolloff = 8
 vim.o.signcolumn = "yes"
